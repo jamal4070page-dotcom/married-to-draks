@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - IPO Nigeria</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f8fafc; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { color: #111; }
+        .card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 24px; }
+        label { display: block; margin: 12px 0 4px; font-weight: 500; }
+        input, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 15px; }
+        button { background: #111; color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 15px; margin-top: 16px; }
+        button:hover { background: #333; }
+        .qr-box { text-align: center; margin-top: 20px; }
+        .qr-box img { max-width: 220px; border: 1px solid #eee; padding: 10px; background: white; }
+        .url { background: #f1f5f9; padding: 10px; border-radius: 6px; word-break: break-all; margin: 10px 0; font-family: monospace; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+        .logout { float: right; background: #dc2626; }
+        .success { color: #16a34a; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h1>Admin Dashboard</h1>
+            <a href="{{ url_for('logout') }}"><button class="logout">Logout</button></a>
+        </div>
+
+        <div class="card">
+            <h2>Generate New Verification Page + QR Code</h2>
+            <form method="POST" action="{{ url_for('admin') }}">
+                <label>File Number</label>
+                <input type="text" name="file_number" placeholder="e.g. NG/TM/0/2026/487027" required>
+
+                <label>Title</label>
+                <input type="text" name="title" placeholder="e.g. LONILUX EVENTS & Device" required>
+
+                <button type="submit">Generate Page & QR Code</button>
+            </form>
+        </div>
+
+        {% if generated %}
+        <div class="card">
+            <h2 class="success">Successfully Generated!</h2>
+            <p><strong>File Number:</strong> {{ generated.file_number }}</p>
+            <p><strong>Title:</strong> {{ generated.title }}</p>
+            <div class="url">{{ generated.url }}</div>
+            <div class="qr-box">
+                <img src="data:image/png;base64,{{ generated.qr_base64 }}" alt="QR Code">
+                <br>
+                <a href="data:image/png;base64,{{ generated.qr_base64 }}" download="qr-{{ generated.file_number|replace('/', '-') }}.png">
+                    <button type="button">Download QR Code</button>
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <h2>Records / Generated Pages</h2>
+            <p style="font-size:18px; margin-bottom:12px;"><strong>Total pages created:</strong> <span style="color:#16a34a;">{{ total }}</span></p>
+            <p style="color:#6b7280; font-size:14px; margin-bottom:16px;">This list shows all generated verification pages for your records. The system handles 100+ per day efficiently.</p>
+            
+            <form method="GET" action="{{ url_for('admin') }}" style="margin-bottom:16px; display:flex; gap:8px;">
+                <input type="text" name="q" value="{{ search or '' }}" placeholder="Search by File Number..." style="flex:1; margin:0;">
+                <button type="submit" style="margin:0; padding:10px 16px;">Search</button>
+                {% if search %}
+                <a href="{{ url_for('admin') }}" style="align-self:center; color:#6b7280; text-decoration:none;">Clear</a>
+                {% endif %}
+            </form>
+            
+            {% if documents %}
+            <div style="overflow-x:auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>File Number</th>
+                        <th>Title</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doc in documents %}
+                    <tr>
+                        <td><strong>{{ doc.file_number }}</strong></td>
+                        <td>{{ doc.title }}</td>
+                        <td style="font-size:13px; color:#6b7280;">{{ doc.created_at[:19].replace('T', ' ') }}</td>
+                        <td><a href="/qr/?fileId={{ doc.file_number }}" target="_blank" style="color:#2563eb;">View Page</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+            {% else %}
+            <p>No documents generated yet. Use the form above to create the first one.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

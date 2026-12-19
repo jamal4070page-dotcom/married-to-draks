@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document Verified - IPO Nigeria</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+          sans-serif;
+        background: #ffffff;
+        color: #111;
+        min-height: 100vh;
+      }
+      .header {
+        text-align: center;
+        padding: 32px 16px 24px;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        background: #ffffff;
+      }
+      .logo-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 24px;
+        height: 150;
+      }
+      .header img {
+        width: 96px;
+        height: 96px;
+        object-fit: contain;
+      }
+      @media (min-width: 768px) {
+        .header img {
+          width: 128px;
+          height: 128px;
+        }
+      }
+      .header-text {
+        max-width: 896px;
+        margin: 0 auto;
+        font-family: "Times New Roman", Times, serif;
+      }
+      .header h1 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .header p {
+        font-size: 16px;
+        line-height: 1.4;
+        font-weight: 600;
+        opacity: 0.9;
+        margin: 2px 0;
+      }
+      .container {
+        max-width: 896px;
+        margin: 0 auto;
+        padding: 32px 16px;
+      }
+      .verified-box {
+        background: #ffffff;
+        border: 2px solid rgba(16, 185, 129, 0.5);
+        border-radius: 24px;
+        padding: 48px 24px;
+        text-align: center;
+        margin-bottom: 32px;
+      }
+      .checkmark-svg {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 24px;
+      }
+      .verified-box h2 {
+        color: #16a34a;
+        font-size: 32px;
+        font-weight: 700;
+        text-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .details-card {
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 32px;
+      }
+      .details-card h3 {
+        text-align: center;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 24px;
+      }
+      .details-grid {
+        display: grid;
+        gap: 16px;
+      }
+      .detail-row {
+        display: flex;
+        flex-direction: column;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+      .detail-row:last-child {
+        border-bottom: none;
+      }
+      .detail-label {
+        font-weight: 600;
+        opacity: 0.8;
+        margin-bottom: 4px;
+      }
+      .detail-value {
+        font-weight: 500;
+      }
+      .file-number {
+        font-family:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 14px;
+        background: rgba(0, 0, 0, 0.05);
+        padding: 8px 12px;
+        border-radius: 8px;
+        display: inline-block;
+        width: fit-content;
+      }
+      @media (min-width: 768px) {
+        .details-card {
+          padding: 32px;
+        }
+        .details-card h3 {
+          font-size: 24px;
+        }
+        .details-grid {
+          gap: 24px;
+        }
+        .detail-row {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .detail-label {
+          margin-bottom: 0;
+        }
+        .detail-value {
+          text-align: right;
+        }
+      }
+      .button-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 48px;
+      }
+      .portal-btn {
+        background: #000;
+        color: white;
+        border: none;
+        padding: 16px 32px;
+        border-radius: 999px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-width: 260px;
+        transition: all 0.3s;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+      .portal-btn:hover {
+        background: #111827;
+        transform: translateY(-2px) scale(1.02);
+      }
+      .portal-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+      .footer {
+        text-align: center;
+        padding: 32px 16px;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        color: #000;
+        opacity: 0.8;
+        font-size: 14px;
+      }
+      .footer .powered {
+        margin: 8px 0 16px;
+      }
+      .logo-wrapper {
+        padding: 16px 0;
+        border-top: 1px solid #f3f4f6;
+        display: flex;
+        justify-content: center;
+        margin: 8px 0 12px;
+      }
+      .einao-logo {
+        height: 48px;
+        width: auto;
+        opacity: 0.7;
+      }
+      .iponigeria-link {
+        color: #111;
+        text-decoration: underline;
+        font-size: 14px;
+      }
+      .iponigeria-link:hover {
+        color: #16a34a;
+      }
+
+      /* Loading overlay */
+      #loader {
+        position: fixed;
+        inset: 0;
+        background: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.3s ease;
+      }
+      #loader.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .loader-logo {
+        width: 128px;
+        height: 128px;
+        margin-bottom: 32px;
+        animation: pulse 2s infinite;
+      }
+      .loader-logo {
+        width: 128px;
+        height: 140px;
+        margin-bottom: 32px;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.6;
+        }
+      }
+      .spinner-container {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        margin-bottom: 24px;
+      }
+      .spinner-ring {
+        position: absolute;
+        border: 4px solid transparent;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      .spinner-ring:nth-child(1) {
+        inset: 0;
+        border-top-color: rgba(0, 0, 0, 0.6);
+      }
+      .spinner-ring:nth-child(2) {
+        inset: 8px;
+        border-top-color: rgba(0, 0, 0, 0.8);
+        animation-delay: 0.3s;
+      }
+      .spinner-ring:nth-child(3) {
+        inset: 16px;
+        border-top-color: #000;
+        animation-delay: 0.6s;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      #loader h2 {
+        font-size: 20px;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      #loader p {
+        font-size: 14px;
+        opacity: 0.75;
+      }
+      .content {
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .content.visible {
+        opacity: 1;
+      }
+
+      @media (min-width: 768px) {
+        .header img {
+          height: 128px;
+        }
+        .header h1 {
+          font-size: 36px;
+        }
+        .header p {
+          font-size: 20px;
+        }
+        .verified-box {
+          padding: 80px 48px;
+          border-radius: 24px;
+        }
+        .verified-box h2 {
+          font-size: 48px;
+        }
+        .details-card h3 {
+          font-size: 24px;
+        }
+      }
+      @media (max-width: 640px) {
+        .header h1 {
+          font-size: 22px;
+        }
+        .verified-box {
+          padding: 36px 16px;
+        }
+        .verified-box h2 {
+          font-size: 28px;
+        }
+        .portal-btn {
+          font-size: 16px;
+          padding: 14px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="loader">
+      <img
+        src="{{ url_for('static', filename='coat_of_arms.png') }}"
+        alt="Coat of Arms"
+        class="loader-logo"
+      />
+      <div class="spinner-container">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <h2>Verifying Document...</h2>
+      <p>Federal Republic of Nigeria</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content" id="content">
+      <div class="header">
+        <div class="logo-container">
+          <img
+            src="{{ url_for('static', filename='coat_of_arms.png') }}"
+            alt="Nigerian Coat of Arms"
+            class="verify-logo"
+          />
+        </div>
+        <div class="header-text">
+          <h1>Federal Republic of Nigeria</h1>
+          <p>Federal Ministry of Industry, Trade and Investment</p>
+          <p>Commercial Law Department</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="verified-box">
+          <svg class="checkmark-svg" viewBox="0 0 24 24" fill="none">
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="#10B981"
+              stroke-width="2"
+              fill="#10B981"
+              fill-opacity="0.1"
+            ></circle>
+            <path
+              d="m9 12 2 2 4-4"
+              stroke="#10B981"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+          <h2>Document Verified</h2>
+        </div>
+
+        <div class="details-card">
+          <h3>Verified Document Details</h3>
+          <div class="details-grid">
+            <div class="detail-row">
+              <span class="detail-label">File Number:</span>
+              <span class="file-number">{{ file_number }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Title:</span>
+              <span class="detail-value">{{ title }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Verification Date:</span>
+              <span class="detail-value">{{ verification_date }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="button-wrapper">
+          <a href="https://iponigeria.com" class="portal-btn" target="_blank">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9"
+              ></path>
+            </svg>
+            Visit IPO Nigeria Portal
+          </a>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>© 2024 Federal Ministry of Industry, Trade and Investment</div>
+        <div class="powered">Powered by</div>
+        <div class="logo-wrapper">
+          <img
+            src="{{ url_for('static', filename='einao.png') }}"
+            alt="einao solutions"
+            class="einao-logo"
+          />
+        </div>
+        <div>
+          <a href="https://iponigeria.com" class="iponigeria-link"
+            >iponigeria.com</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          document.getElementById("loader").classList.add("hidden");
+          document.getElementById("content").classList.add("visible");
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>
